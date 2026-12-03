@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 This file was started on September 03, 2022. Changes prior to this date are not included in the CHANGELOG.
 
+## [v0.20261202.1] - 2026-12-02
+
+### Fixed
+- Build the cephclient keyring file path by concatenation instead of embedding a template in a string literal, avoiding ansible-core 2.19+ deprecation warnings (osism/defaults#337)
+
+### Changed
+- Keep update_keystone_service_user_passwords enabled for OpenStack releases up to and including 2026.1, matching kolla-ansible's new default of false in 2026.2, so service user passwords stop being rewritten to Keystone on every reconfigure (osism/defaults#338)
+- Keep policy.json accepted as a service policy override format for OpenStack releases up to and including 2026.1, mirroring kolla-ansible dropping it from the supported list in 2026.2 (osism/defaults#338)
+- Re-sync the Kolla group_vars mirror to OpenStack 2026.2, adding VAST Cinder/Manila backend support and an SPICE secure channel option, and dropping obsolete Redis migration and neutron-infoblox keys for releases below 2026.1 (osism/defaults#338)
+
 ## [v0.20261111.0] - 2026-11-11
 
 ### Added
