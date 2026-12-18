@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 This file was started on September 03, 2022. Changes prior to this date are not included in the CHANGELOG.
 
+## [v0.20261218.0] - 2026-12-18
+
+### Fixed
+- Neutron RPC, periodic, and OVN maintenance worker containers now follow neutron_server_tag instead of neutron_tag, preventing them from running mismatched Neutron code when the server image or tag is overridden separately (osism/defaults#340)
+
 ## [v0.20261202.1] - 2026-12-02
 
 ### Fixed
